@@ -1,0 +1,8 @@
+{
+  "cause": "Misconfigured connection string after deployment",
+  "keywords": [
+    "connection string"
+  ],
+  "severity": "Critical",
+  "runbook": "bad_connection_string.md"
+}

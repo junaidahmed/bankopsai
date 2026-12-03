@@ -1,0 +1,6 @@
+2026-11-05 10:00:00 INFO [PaymentsApi] Health check passed
+2026-11-05 10:01:00 WARN [PaymentsApi] Core banking API latency 28000 ms
+2026-11-05 10:02:00 ERROR [PaymentsApi] HttpRequestException: core banking API /accounts/debit timed out after 30s TXN-D40001
+2026-11-05 10:03:00 ERROR [PaymentsApi] TaskCanceledException calling core banking host for TXN-D40002
+2026-11-05 10:04:00 ERROR [PaymentsApi] Circuit breaker opened for core banking API
+2026-11-05 10:05:00 INFO [PaymentsApi] Scheduled heartbeat

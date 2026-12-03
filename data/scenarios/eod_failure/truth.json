@@ -1,0 +1,11 @@
+{
+  "cause": "Failed end-of-day batch",
+  "keywords": [
+    "end-of-day",
+    "end of day",
+    "eod",
+    "batch"
+  ],
+  "severity": "Critical",
+  "runbook": "eod_failure.md"
+}

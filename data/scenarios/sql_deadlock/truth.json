@@ -1,0 +1,8 @@
+{
+  "cause": "SQL deadlock on the transfer table",
+  "keywords": [
+    "deadlock"
+  ],
+  "severity": "High",
+  "runbook": "sql_deadlock.md"
+}

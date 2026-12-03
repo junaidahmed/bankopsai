@@ -1,0 +1,7 @@
+2026-11-01 10:00:00 INFO [TransferService] Health check passed
+2026-11-01 10:01:00 INFO [TransferService] Transfer TXN-A10001 started from account 01230045678901
+2026-11-01 10:02:00 ERROR [TransferService] SqlException 1205: Transaction was deadlocked on lock resources and chosen as victim TXN-A10001 table=dbo.Transfers
+2026-11-01 10:03:00 WARN [TransferService] Retrying transfer TXN-A10001 attempt 2
+2026-11-01 10:04:00 ERROR [TransferService] SqlException 1205: deadlock victim TXN-A10002 table=dbo.Transfers
+2026-11-01 10:05:00 ERROR [TransferService] Fund transfer TXN-A10002 rolled back
+2026-11-01 10:06:00 INFO [TransferService] Scheduled heartbeat

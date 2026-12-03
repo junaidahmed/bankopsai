@@ -1,0 +1,8 @@
+{
+  "cause": "Memory leak in a service",
+  "keywords": [
+    "memory"
+  ],
+  "severity": "High",
+  "runbook": "memory_leak.md"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt0102",
+    "timestamp": "2026-11-01T10:02:00",
+    "service": "TransferService",
+    "message": "SqlException 1205: Transaction was deadlocked on lock resources and chosen as victim TXN-A10001 table=dbo.Transfers",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0104",
+    "timestamp": "2026-11-01T10:04:00",
+    "service": "TransferService",
+    "message": "SqlException 1205: deadlock victim TXN-A10002 table=dbo.Transfers",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0105",
+    "timestamp": "2026-11-01T10:05:00",
+    "service": "TransferService",
+    "message": "Fund transfer TXN-A10002 rolled back",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

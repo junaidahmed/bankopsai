@@ -1,0 +1,8 @@
+{
+  "cause": "Core banking API timeout",
+  "keywords": [
+    "core banking"
+  ],
+  "severity": "High",
+  "runbook": "core_timeout.md"
+}

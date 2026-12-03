@@ -1,0 +1,6 @@
+2026-11-10 10:00:00 INFO [NotificationService] Health check passed
+2026-11-10 10:01:00 ERROR [NotificationService] SMS gateway returned HTTP 503 Service Unavailable for OTP message
+2026-11-10 10:02:00 ERROR [NotificationService] SMS provider send failed after 3 retries to 03001234567
+2026-11-10 10:03:00 WARN [NotificationService] OTP delivery queue depth 1200
+2026-11-10 10:04:00 ERROR [NotificationService] SMS gateway timeout, provider status degraded
+2026-11-10 10:05:00 INFO [NotificationService] Scheduled heartbeat

@@ -1,0 +1,8 @@
+{
+  "cause": "Third-party SMS gateway outage",
+  "keywords": [
+    "sms"
+  ],
+  "severity": "Medium",
+  "runbook": "sms_outage.md"
+}

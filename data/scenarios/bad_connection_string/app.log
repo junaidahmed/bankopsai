@@ -1,0 +1,6 @@
+2026-11-09 10:00:00 INFO [LoanService] Health check passed
+2026-11-09 10:01:00 INFO [LoanService] Deployment 4.12.0 completed, configuration reloaded
+2026-11-09 10:02:00 FATAL [LoanService] SqlException: A network-related or instance-specific error occurred. Server not found: SQLPRD-OLD
+2026-11-09 10:03:00 ERROR [LoanService] Cannot open database requested by the login; connection string Server=SQLPRD-OLD;Password=Sup3rSecret
+2026-11-09 10:04:00 ERROR [LoanService] Loan service startup health check failed
+2026-11-09 10:05:00 INFO [LoanService] Scheduled heartbeat

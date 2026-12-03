@@ -1,0 +1,1 @@
+Customers report fund transfers failing intermittently since this morning.

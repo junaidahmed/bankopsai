@@ -1,0 +1,10 @@
+{
+  "cause": "Authentication service failure",
+  "keywords": [
+    "authentication",
+    "signing key",
+    "auth service"
+  ],
+  "severity": "Critical",
+  "runbook": "auth_failure.md"
+}

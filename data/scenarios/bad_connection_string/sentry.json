@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt0902",
+    "timestamp": "2026-11-09T10:02:00",
+    "service": "LoanService",
+    "message": "SqlException: A network-related or instance-specific error occurred. Server not found: SQLPRD-OLD",
+    "tags": {
+      "level": "fatal"
+    }
+  },
+  {
+    "id": "evt0903",
+    "timestamp": "2026-11-09T10:03:00",
+    "service": "LoanService",
+    "message": "Cannot open database requested by the login; connection string Server=SQLPRD-OLD;Password=Sup3rSecret",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0904",
+    "timestamp": "2026-11-09T10:04:00",
+    "service": "LoanService",
+    "message": "Loan service startup health check failed",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

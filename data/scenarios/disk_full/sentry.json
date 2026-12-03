@@ -1,0 +1,20 @@
+[
+  {
+    "id": "evt0802",
+    "timestamp": "2026-11-08T10:02:00",
+    "service": "LogShipper",
+    "message": "IOException: There is not enough space on the disk. path=D:\\logs\\app.log",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0803",
+    "timestamp": "2026-11-08T10:03:00",
+    "service": "LogShipper",
+    "message": "Log shipper failed to write batch: disk full",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

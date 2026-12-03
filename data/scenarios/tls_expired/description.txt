@@ -1,0 +1,1 @@
+All card payments to the external gateway started failing at midnight.

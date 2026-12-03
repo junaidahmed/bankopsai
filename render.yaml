@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bankopsai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/Dockerfile
+    dockerContext: .
+    dockerCommand: sh start_hosted.sh
+    envVars:
+      - {key: BANKOPS_API_KEY, generateValue: true}
+      - {key: BANKOPS_DB, value: /state/bankops.db}
+      - {key: LLM_PROVIDER, value: gemini}
+      - {key: LLM_MODEL, value: gemini/gemini-3.5-flash-lite}
+      - {key: GEMINI_API_KEY, sync: false}
+      - {key: UI_PASSWORD, sync: false}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt0702",
+    "timestamp": "2026-11-07T10:02:00",
+    "service": "EodBatch",
+    "message": "EOD step InterestAccrual failed: arithmetic overflow processing product SAV-09",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0703",
+    "timestamp": "2026-11-07T10:03:00",
+    "service": "EodBatch",
+    "message": "End-of-day batch aborted at step InterestAccrual; business date not rolled",
+    "tags": {
+      "level": "fatal"
+    }
+  },
+  {
+    "id": "evt0704",
+    "timestamp": "2026-11-07T10:04:00",
+    "service": "EodBatch",
+    "message": "Downstream EOD jobs skipped",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

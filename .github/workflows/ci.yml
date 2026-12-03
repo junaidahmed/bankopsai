@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest --cov=bankops --cov-report=term-missing
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      DOCKERHUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/Dockerfile -t bankopsai .
+      - name: Push to Docker Hub
+        if: github.ref == 'refs/heads/master' && env.DOCKERHUB_USER != ''
+        run: |
+          echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "$DOCKERHUB_USER" --password-stdin
+          docker tag bankopsai "$DOCKERHUB_USER/bankopsai:latest"
+          docker push "$DOCKERHUB_USER/bankopsai:latest"

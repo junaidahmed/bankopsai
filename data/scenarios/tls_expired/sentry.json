@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt0401",
+    "timestamp": "2026-11-04T10:01:00",
+    "service": "PaymentGateway",
+    "message": "AuthenticationException: The remote certificate is invalid: NotTimeValid host=gateway.example.test",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0402",
+    "timestamp": "2026-11-04T10:02:00",
+    "service": "PaymentGateway",
+    "message": "SSL handshake failed for payment TXN-C30001: certificate has expired",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0403",
+    "timestamp": "2026-11-04T10:03:00",
+    "service": "PaymentGateway",
+    "message": "Payment gateway unreachable, all card payments failing; TLS certificate expired",
+    "tags": {
+      "level": "fatal"
+    }
+  }
+]

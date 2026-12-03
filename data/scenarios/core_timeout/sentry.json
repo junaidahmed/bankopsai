@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt0502",
+    "timestamp": "2026-11-05T10:02:00",
+    "service": "PaymentsApi",
+    "message": "HttpRequestException: core banking API /accounts/debit timed out after 30s TXN-D40001",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0503",
+    "timestamp": "2026-11-05T10:03:00",
+    "service": "PaymentsApi",
+    "message": "TaskCanceledException calling core banking host for TXN-D40002",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0504",
+    "timestamp": "2026-11-05T10:04:00",
+    "service": "PaymentsApi",
+    "message": "Circuit breaker opened for core banking API",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

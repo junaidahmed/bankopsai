@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt1001",
+    "timestamp": "2026-11-10T10:01:00",
+    "service": "NotificationService",
+    "message": "SMS gateway returned HTTP 503 Service Unavailable for OTP message",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt1002",
+    "timestamp": "2026-11-10T10:02:00",
+    "service": "NotificationService",
+    "message": "SMS provider send failed after 3 retries to 03001234567",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt1004",
+    "timestamp": "2026-11-10T10:04:00",
+    "service": "NotificationService",
+    "message": "SMS gateway timeout, provider status degraded",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

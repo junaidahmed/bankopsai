@@ -1,0 +1,6 @@
+2026-11-12 10:00:00 INFO [AuthService] Health check passed
+2026-11-12 10:01:00 ERROR [AuthService] Token endpoint /connect/token returned 500
+2026-11-12 10:02:00 ERROR [AuthService] Authentication service signing key could not be loaded
+2026-11-12 10:03:00 FATAL [AuthService] All login requests failing: authentication service unavailable
+2026-11-12 10:04:00 ERROR [AuthService] Downstream APIs rejecting requests with 401
+2026-11-12 10:05:00 INFO [AuthService] Scheduled heartbeat

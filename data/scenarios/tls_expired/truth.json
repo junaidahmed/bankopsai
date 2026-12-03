@@ -1,0 +1,8 @@
+{
+  "cause": "Expired TLS certificate on the payment gateway",
+  "keywords": [
+    "certificate"
+  ],
+  "severity": "Critical",
+  "runbook": "tls_expired.md"
+}

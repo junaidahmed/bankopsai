@@ -1,0 +1,21 @@
+# secrets and local data
+.env
+*.db
+*.sqlite
+*.jira.json
+.vs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# local run output
+*.log
+!data/scenarios/**/app.log
+pytest_offline.txt
+evaluation_output.txt
+apply_fixes.py

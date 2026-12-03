@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt0202",
+    "timestamp": "2026-11-02T10:02:00",
+    "service": "AccountService",
+    "message": "InvalidOperationException: Timeout expired. The timeout period elapsed prior to obtaining a connection from the pool",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0203",
+    "timestamp": "2026-11-02T10:03:00",
+    "service": "AccountService",
+    "message": "max pool size was reached; balance enquiry TXN-B20001 failed",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt0204",
+    "timestamp": "2026-11-02T10:04:00",
+    "service": "AccountService",
+    "message": "Timeout obtaining a connection from the pool for TXN-B20002",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

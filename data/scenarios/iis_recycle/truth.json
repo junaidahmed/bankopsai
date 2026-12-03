@@ -1,0 +1,9 @@
+{
+  "cause": "IIS application pool recycle",
+  "keywords": [
+    "recycle",
+    "application pool"
+  ],
+  "severity": "Medium",
+  "runbook": "iis_recycle.md"
+}

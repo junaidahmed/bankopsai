@@ -1,0 +1,8 @@
+{
+  "cause": "Duplicate transaction posting",
+  "keywords": [
+    "duplicate"
+  ],
+  "severity": "Critical",
+  "runbook": "duplicate_posting.md"
+}

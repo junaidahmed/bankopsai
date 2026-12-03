@@ -1,0 +1,6 @@
+2026-11-07 10:00:00 INFO [EodBatch] Health check passed
+2026-11-07 10:01:00 INFO [EodBatch] EOD batch started step=InterestAccrual
+2026-11-07 10:02:00 ERROR [EodBatch] EOD step InterestAccrual failed: arithmetic overflow processing product SAV-09
+2026-11-07 10:03:00 FATAL [EodBatch] End-of-day batch aborted at step InterestAccrual; business date not rolled
+2026-11-07 10:04:00 ERROR [EodBatch] Downstream EOD jobs skipped
+2026-11-07 10:05:00 INFO [EodBatch] Scheduled heartbeat

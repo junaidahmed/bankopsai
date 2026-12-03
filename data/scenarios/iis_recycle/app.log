@@ -1,0 +1,6 @@
+2026-11-03 10:00:00 INFO [InternetBanking] Health check passed
+2026-11-03 10:01:00 WARN [InternetBanking] WAS event 5117: application pool 'IBankingPool' requested a recycle because it reached its private bytes limit
+2026-11-03 10:02:00 WARN [InternetBanking] w3wp.exe worker process shutting down; in-process sessions will be lost
+2026-11-03 10:03:00 ERROR [InternetBanking] Session state lost for active user after application pool recycle
+2026-11-03 10:04:00 INFO [InternetBanking] IBankingPool worker process started
+2026-11-03 10:05:00 INFO [InternetBanking] Scheduled heartbeat

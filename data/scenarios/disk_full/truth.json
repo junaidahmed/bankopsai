@@ -1,0 +1,8 @@
+{
+  "cause": "Disk full on the log server",
+  "keywords": [
+    "disk"
+  ],
+  "severity": "Medium",
+  "runbook": "disk_full.md"
+}

@@ -1,0 +1,6 @@
+2026-11-06 10:00:00 INFO [LedgerService] Health check passed
+2026-11-06 10:01:00 WARN [LedgerService] Client retried posting request TXN-E50001 without idempotency key
+2026-11-06 10:02:00 INFO [LedgerService] Posted debit TXN-E50001 amount 5000
+2026-11-06 10:03:00 ERROR [LedgerService] Duplicate posting detected: TXN-E50001 posted twice to ledger
+2026-11-06 10:04:00 FATAL [LedgerService] Ledger imbalance: duplicate transaction debit for TXN-E50001
+2026-11-06 10:05:00 INFO [LedgerService] Scheduled heartbeat

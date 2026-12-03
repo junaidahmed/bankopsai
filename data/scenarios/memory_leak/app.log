@@ -1,0 +1,6 @@
+2026-11-11 10:00:00 INFO [StatementService] Health check passed
+2026-11-11 10:01:00 WARN [StatementService] Process memory 3.1 GB and rising, gen2 heap growing
+2026-11-11 10:02:00 WARN [StatementService] GC pause 4200 ms
+2026-11-11 10:03:00 ERROR [StatementService] OutOfMemoryException while generating statement PDF
+2026-11-11 10:04:00 ERROR [StatementService] Service restarted by watchdog after memory growth
+2026-11-11 10:05:00 INFO [StatementService] Scheduled heartbeat

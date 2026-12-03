@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ${DOCKERHUB_USER:-local}/bankopsai:latest
+    env_file: ../.env
+    environment:
+      BANKOPS_DB: /state/bankops.db
+    volumes: ["state:/state"]
+    ports: ["8000:8000"]
+  ui:
+    image: ${DOCKERHUB_USER:-local}/bankopsai:latest
+    command: streamlit run ui/app.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true
+    env_file: ../.env
+    environment:
+      API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on: [api]
+volumes:
+  state:

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "evt0303",
+    "timestamp": "2026-11-03T10:03:00",
+    "service": "InternetBanking",
+    "message": "Session state lost for active user after application pool recycle",
+    "tags": {
+      "level": "error"
+    }
+  }
+]

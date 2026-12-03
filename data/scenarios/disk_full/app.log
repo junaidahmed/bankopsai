@@ -1,0 +1,6 @@
+2026-11-08 10:00:00 INFO [LogShipper] Health check passed
+2026-11-08 10:01:00 WARN [LogShipper] Disk usage on D: at 97 percent host=logsrv01
+2026-11-08 10:02:00 ERROR [LogShipper] IOException: There is not enough space on the disk. path=D:\logs\app.log
+2026-11-08 10:03:00 ERROR [LogShipper] Log shipper failed to write batch: disk full
+2026-11-08 10:04:00 WARN [LogShipper] Dropping log events, buffer full
+2026-11-08 10:05:00 INFO [LogShipper] Scheduled heartbeat

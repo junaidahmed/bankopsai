@@ -1,0 +1,9 @@
+{
+  "cause": "Database connection pool exhaustion",
+  "keywords": [
+    "connection pool",
+    "pool exhaust"
+  ],
+  "severity": "High",
+  "runbook": "pool_exhaustion.md"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt1201",
+    "timestamp": "2026-11-12T10:01:00",
+    "service": "AuthService",
+    "message": "Token endpoint /connect/token returned 500",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt1202",
+    "timestamp": "2026-11-12T10:02:00",
+    "service": "AuthService",
+    "message": "Authentication service signing key could not be loaded",
+    "tags": {
+      "level": "error"
+    }
+  },
+  {
+    "id": "evt1203",
+    "timestamp": "2026-11-12T10:03:00",
+    "service": "AuthService",
+    "message": "All login requests failing: authentication service unavailable",
+    "tags": {
+      "level": "fatal"
+    }
+  }
+]

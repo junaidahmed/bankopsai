@@ -1,0 +1,6 @@
+.env
+.git
+*.db
+*.jira.json
+__pycache__
+.venv
