@@ -1,9 +1,26 @@
 # BankOpsAI: Intelligent Banking Operations & Incident Investigation
 
+![CI](https://github.com/junaidahmed/bankopsai/actions/workflows/ci.yml/badge.svg)
+
 Five CrewAI agents turn an incident description and logs into an evidence-backed root-cause report.
 A human approves every Jira action. All data is synthetic.
 
+## Problem and impact
+
+When a banking service fails, an engineer reads logs, searches Sentry, finds the matching runbook and
+writes the Jira ticket by hand. Under pressure that takes time and the reasoning is rarely recorded.
+BankOpsAI does the first pass: it reads the logs, retrieves the runbook, ranks root causes with cited
+evidence, and drafts the ticket. A human reviews and approves before anything is written to Jira.
+
+**Stack:** CrewAI, Gemini, LangChain + FAISS, FastAPI, Streamlit, SQLite, LangSmith, Docker.
+**Integrations:** Sentry (read) and Jira (write, after human approval).
+
 ## Quick start
+
+**Notebook (easiest):** open `run_steps.ipynb` and run the cells top to bottom. It installs the
+requirements, creates `.env`, runs the tests, one live investigation, the evaluation, and starts the API and UI.
+
+**Terminal:**
 
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Python 3.12 or 3.13
@@ -13,9 +30,31 @@ make api                 # terminal 1
 make ui                  # terminal 2, http://localhost:8501
 ```
 
-Docker: `cp .env.example .env`, edit it, then `docker compose -f docker/docker-compose.yml up --build`.
+**Docker:** `cp .env.example .env`, add your Gemini key, then
+
+```bash
+docker compose -f docker/docker-compose.yml up --build
+```
+
+The UI is at http://localhost:8501 and the API at http://localhost:8000. Without a Gemini key, set
+`LLM_PROVIDER=stub` for an offline run.
+
 Command line: `python -m bankops.cli data/scenarios/sql_deadlock`.
 Tests: `make test`. Metrics: `make eval`.
+
+## Project structure
+
+```
+bankops/      agents, orchestrator, API, parser, RAG, integrations, storage
+ui/           Streamlit app
+data/         12 synthetic scenarios and their runbooks
+scripts/      evaluation, scenario generation, Sentry seeding
+tests/        40 offline tests
+docs/         evaluation results and screenshots
+docker/       Dockerfile and docker-compose.yml
+db/           SQLite database (created at run time, not committed)
+run_steps.ipynb   run everything step by step
+```
 
 ## Architecture
 
@@ -101,6 +140,35 @@ Severity definitions were added to the prompt after seeing these misses, so any 
 not an independent test. Rerun with `python -m scripts.evaluate --pause 60`.
 `docs/evaluation_stub.md` is an offline pipeline check, not LLM accuracy.
 
+### Latest run (3 Dec 2026, severity definitions in the prompt)
+
+| Metric | Result |
+|---|---|
+| Top-1 root-cause accuracy (≥70%) | 92% |
+| Top-3 root-cause accuracy (≥90%) | 100% |
+| Severity accuracy (≥80%) | 83% |
+| Retrieval hit rate@3 (≥85%) | 100% |
+| Evidence citation rate (100%) | 100% |
+| Run completion rate (≥95%) | 100% |
+| Median time to report (s) | 18.30 |
+| Median tokens per run | 20968 |
+
+Severity varied between 75% and 83% across repeated runs, so treat it as about the 80% target and not
+as a stable result. `docs/evaluation_openai.md` shows the same test on `gpt-4o-mini`, which scored lower.
+
+## Retrospective
+
+**What worked:** the evidence guardrail (every hypothesis must cite a real log line or Sentry event),
+the Supervisor sending weak drafts back, and keeping Jira writes behind human approval. The real Sentry
+and Jira integrations ran end to end.
+
+**What did not:** severity accuracy moves between runs; most runs return one hypothesis, so Top-3 adds
+little; free-tier Gemini limits (per minute and per day) slowed testing and needed a retry wrapper;
+small local models (Ollama) were too slow to use.
+
+**Next:** semantic embeddings for retrieval, harder multi-cause incidents, a larger test set with
+human-labelled severity, and per-user identities in the audit trail.
+
 ## Limitations
 
 - Synthetic, small scenarios, each with a purpose-written runbook. Scores overstate real-world
@@ -113,6 +181,18 @@ not an independent test. Rerun with `python -m scripts.evaluate --pause 60`.
 
 ## Delivery
 
-- **CI:** lint, tests with coverage, image build; push to Docker Hub from `main` when
+- **CI:** lint, tests with coverage, image build; push to Docker Hub from `master` when
   `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` secrets exist.
 - **Hosting:** `render.yaml` runs UI and private API in one container.
+- **Run locally:** Docker compose steps are in Quick start above.
+
+## Links
+
+- Repository: https://github.com/junaidahmed/bankopsai
+- Demo video: _add link_
+- Docker Hub image: _add link_
+
+## Note on AI assistance
+
+Parts of this project were built with help from Claude (Anthropic). I reviewed the code, ran the tests
+and the evaluation myself, and set up the Sentry, Jira and LangSmith accounts.
