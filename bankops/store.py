@@ -74,6 +74,9 @@ class Store:
 
     def history(self) -> list[dict]:
         with self._db() as db:
-            rows = db.execute("SELECT id, created, description, status FROM investigations "
-                              "ORDER BY created DESC LIMIT 50").fetchall()
+            rows = db.execute(
+                "SELECT i.id, i.created, i.description, i.status, "
+                "(SELECT a.ts FROM audit a WHERE a.investigation_id = i.id "
+                "AND a.action IN ('approved', 'rejected') ORDER BY a.seq DESC LIMIT 1) AS decided "
+                "FROM investigations i ORDER BY i.created DESC LIMIT 50").fetchall()
         return [dict(r) for r in rows]

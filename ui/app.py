@@ -1,6 +1,7 @@
 """Streamlit front end. Talks to the API only."""
 import os
 import time
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -45,6 +46,12 @@ def progress_lines(audit: list[dict]) -> list[str]:
     return lines
 
 
+def decided_at(item: dict, action: str) -> str:
+    """Time of the approval or rejection from the audit trail, shown in UTC."""
+    ts = next((e["ts"] for e in item["audit"] if e["action"] == action), "")
+    return f" ({ts.replace('T', ' ')[:16]} UTC)" if ts else ""
+
+
 def show_report(item: dict):
     result = item["result"]
     report, draft = result["report"], result["jira"]
@@ -71,7 +78,7 @@ def show_report(item: dict):
 
     st.markdown("#### Jira ticket draft")
     st.text(draft["summary"])
-    st.code(draft["description"], language=None)
+    st.code(draft["description"], language=None, wrap_lines=True)
     if item["status"] == "awaiting_approval":
         key = st.text_input("Existing issue key (leave empty to create a new ticket)")
         yes, no = st.columns(2)
@@ -83,9 +90,9 @@ def show_report(item: dict):
             call("POST", f"/investigations/{item['id']}/decision", json={"approve": False})
             st.rerun()
     elif item["status"] == "ticketed":
-        st.success(f"Jira updated: {result['jira_key']}")
+        st.success(f"Approved{decided_at(item, 'approved')}. Jira updated: {result['jira_key']}")
     elif item["status"] == "rejected":
-        st.info("Rejected. Nothing was sent to Jira.")
+        st.info(f"Rejected{decided_at(item, 'rejected')}. Nothing was sent to Jira.")
 
 
 st.set_page_config(page_title="BankOpsAI", page_icon="🏦", layout="wide")
@@ -94,9 +101,20 @@ st.caption("Incident investigation on synthetic data. A human approves every Jir
 if password := os.getenv("UI_PASSWORD"):  # set this on any public deployment
     if st.text_input("Demo password", type="password") != password:
         st.stop()
-new, history = st.tabs(["Investigate", "History"])
 
-with new:
+
+def open_item(iid: str):
+    """Button callback: show a saved investigation on the Investigate page."""
+    st.session_state.current = iid
+    st.session_state.page = "Investigate"
+
+
+st.sidebar.title("BankOpsAI")
+page = st.sidebar.radio("Menu", ["Investigate", "History"], key="page")
+st.sidebar.caption("Five agents, evidence-backed reports, human approval.")
+
+if page == "Investigate":
+    st.header("Investigate")
     samples = sorted(p.name for p in SCENARIOS.glob("*") if p.is_dir())
     choice = st.selectbox("Load a sample incident", ["(upload my own)", *samples])
     folder = SCENARIOS / choice
@@ -130,13 +148,40 @@ with new:
         elif item["result"]:
             show_report(item)
 
-with history:
+if page == "History":
+    st.header("History")
     rows = call("GET", "/investigations")
-    if rows:
-        st.dataframe(rows, use_container_width=True, hide_index=True)
-        picked = st.selectbox("Open an investigation", [r["id"] for r in rows])
-        if st.button("Open"):
-            st.session_state.current = picked
-            st.rerun()
-    else:
+    if not rows:
         st.info("No investigations yet.")
+    else:
+        days = [date.fromisoformat(r["created"][:10]) for r in rows]
+        first_day, last_day = min(days), max(days)
+        statuses = sorted({r["status"] for r in rows})
+        c1, c2, c3 = st.columns(3)
+        text = c1.text_input("Search", placeholder="id, description or status")
+        span = c2.date_input("Date range", (first_day, last_day), min_value=first_day,
+                             max_value=max(last_day, date.today()))
+        chosen = c3.multiselect("Status", statuses, default=statuses)
+        picked_days = list(span) if isinstance(span, (list, tuple)) else [span]
+        start, end = picked_days[0], picked_days[-1]  # one date while the range is half-picked
+        needle = text.strip().lower()
+        shown = [
+            r for r in rows
+            if start.isoformat() <= r["created"][:10] <= end.isoformat()
+            and r["status"] in chosen
+            and (not needle or needle in f"{r['id']} {r['description']} {r['status']}".lower())
+        ]
+        st.caption(f"{len(shown)} of {len(rows)} investigations")
+        if shown:
+            st.caption("Click a row to select it, then press Open.")
+            display = [{**r, "created": r["created"].replace("T", " ")[:16],
+                        "decided": (r.get("decided") or "").replace("T", " ")[:16]} for r in shown]
+            table = st.dataframe(
+                display, use_container_width=True, hide_index=True,
+                column_order=["id", "created", "description", "status", "decided"],
+                on_select="rerun", selection_mode="single-row", key="history_table")
+            chosen_rows = table.selection.rows
+            st.button("Open", disabled=not chosen_rows, on_click=open_item,
+                      args=(shown[chosen_rows[0]]["id"] if chosen_rows else "",))
+        else:
+            st.info("No investigations match the filters.")

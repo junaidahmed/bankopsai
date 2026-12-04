@@ -72,6 +72,32 @@ flowchart TD
   A --> DB[(SQLite audit)]
 ```
 
+## Screenshots
+
+**CI passing on GitHub Actions**
+
+![CI](docs/images/ci_green.png)
+
+**Investigation report in the Streamlit UI**
+
+![Report](docs/images/ui_report.png)
+
+**Human approval before anything is written to Jira**
+
+![Approval](docs/images/ui_approval.png)
+
+**Jira ticket created after approval**
+
+![Jira](docs/images/jira_ticket.png)
+
+**Sentry events read by the investigator**
+
+![Sentry](docs/images/sentry_issues.png)
+
+**LangSmith traces of each agent step**
+
+![LangSmith](docs/images/langsmith_traces.png)
+
 ## Agent prompt design
 
 | Agent | Goal | Backstory | Tools | Output |
