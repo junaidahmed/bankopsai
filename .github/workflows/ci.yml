@@ -20,7 +20,10 @@ jobs:
       - run: docker build -f docker/Dockerfile -t bankopsai .
       - name: Push to Docker Hub
         if: github.ref == 'refs/heads/master' && env.DOCKERHUB_USER != ''
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "$DOCKERHUB_USER" --password-stdin
-          docker tag bankopsai "$DOCKERHUB_USER/bankopsai:latest"
-          docker push "$DOCKERHUB_USER/bankopsai:latest"
+          USER_CLEAN=$(printf '%s' "$DOCKERHUB_USER" | tr -d '[:space:]')
+          printf '%s' "$DOCKERHUB_TOKEN" | tr -d '[:space:]' | docker login -u "$USER_CLEAN" --password-stdin
+          docker tag bankopsai "$USER_CLEAN/bankopsai:latest"
+          docker push "$USER_CLEAN/bankopsai:latest"
