@@ -39,6 +39,13 @@ docker compose -f docker/docker-compose.yml up --build
 The UI is at http://localhost:8501 and the API at http://localhost:8000. Without a Gemini key, set
 `LLM_PROVIDER=stub` for an offline run.
 
+**Prebuilt image:** the image is also published on Docker Hub
+(https://hub.docker.com/r/jasiddiqui/bankopsai):
+
+```bash
+docker pull jasiddiqui/bankopsai:latest
+```
+
 Command line: `python -m bankops.cli data/scenarios/sql_deadlock`.
 Tests: `make test`. Metrics: `make eval`.
 
@@ -204,6 +211,7 @@ human-labelled severity, and per-user identities in the audit trail.
 - One shared API key, no user identities in the audit trail.
 - The free hosting disk is temporary, so history is lost on redeploy.
 - No remediation is ever executed.
+- Jira priority is not set; severity is added as a label.
 
 ## Delivery
 
@@ -216,7 +224,7 @@ human-labelled severity, and per-user identities in the audit trail.
 
 - Repository: https://github.com/junaidahmed/bankopsai
 - Demo video: _add link_
-- Docker Hub image: _add link_
+- Docker Hub image: https://hub.docker.com/r/jasiddiqui/bankopsai
 
 ## Note on AI assistance
 
