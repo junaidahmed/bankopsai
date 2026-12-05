@@ -235,7 +235,8 @@ def upload_tab(busy):
         start_new(description, {"logs": (upload.name, body.encode("utf-8"))}, "upload", preview)
 
     # One line per file, records picked and description, newest run first, so running one
-    # again does not add another line to this list.
+    # again does not add another line to this list. A run that reached approval lives on the
+    # Approvals page, so only the ones that failed stay here.
     earlier, runs = {}, {}
     for r in call("GET", "/investigations"):
         if (r.get("source") == "upload" and not r.get("imported_key") and r.get("has_input")
@@ -248,7 +249,7 @@ def upload_tab(busy):
                     time=(r.get("preview") or {}).get("time", ""),
                     level=(r.get("preview") or {}).get("level", ""),
                     message=(r.get("preview") or {}).get("message") or r["description"])
-               for k, r in earlier.items()]
+               for k, r in earlier.items() if r["state"] == "failed"]
     if earlier:
         st.divider()
         st.markdown("##### Earlier uploads")
