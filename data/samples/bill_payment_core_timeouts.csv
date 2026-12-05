@@ -1,0 +1,14 @@
+timestamp,level,service,message
+2026-12-05 10:00:01,INFO,PaymentsApi,Health check passed
+2026-12-05 10:01:12,INFO,PaymentsApi,Bill payment TXN-P60001 completed in 640 ms
+2026-12-05 10:02:30,WARN,PaymentsApi,Core banking API latency 18000 ms
+2026-12-05 10:03:05,WARN,PaymentsApi,Core banking API latency 27000 ms
+2026-12-05 10:03:52,ERROR,PaymentsApi,HttpRequestException: core banking API /accounts/debit timed out after 30s TXN-P60002
+2026-12-05 10:04:10,ERROR,PaymentsApi,TaskCanceledException calling core banking host for TXN-P60003
+2026-12-05 10:04:41,ERROR,PaymentsApi,HttpRequestException: core banking API /accounts/debit timed out after 30s TXN-P60004
+2026-12-05 10:05:15,WARN,BillerGateway,"Retrying debit for TXN-P60002, attempt 2 of 3"
+2026-12-05 10:05:48,ERROR,PaymentsApi,TaskCanceledException calling core banking host for TXN-P60005
+2026-12-05 10:06:20,ERROR,PaymentsApi,Circuit breaker opened for core banking API
+2026-12-05 10:06:21,ERROR,PaymentsApi,Bill payment TXN-P60006 rejected: core banking API unavailable
+2026-12-05 10:07:02,ERROR,PaymentsApi,Bill payment TXN-P60007 rejected: core banking API unavailable
+2026-12-05 10:08:00,INFO,PaymentsApi,Scheduled heartbeat

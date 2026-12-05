@@ -1,5 +1,6 @@
 """Sentry (read) and Jira (read; write only from the approval endpoint). Real and mock clients."""
 import json
+import re
 import uuid
 from pathlib import Path
 
@@ -7,6 +8,23 @@ import httpx
 
 from .config import Settings
 from .masking import mask, mask_obj
+
+ISSUE_KEY = re.compile(r"[A-Z][A-Z0-9]*-\d+")
+
+
+def _adf_text(node) -> str:
+    """Plain text of a Jira description, which is either a string or an Atlassian document."""
+    if not node:
+        return ""
+    if isinstance(node, str):
+        return node
+    if node.get("type") == "text":
+        return node.get("text", "")
+    if node.get("type") == "hardBreak":
+        return "\n"
+    inner = "".join(_adf_text(child) for child in node.get("content", []))
+    return inner + "\n" if node.get("type") in ("paragraph", "heading", "listItem", "codeBlock") \
+        else inner
 
 
 class MockSentryClient:
@@ -83,12 +101,44 @@ class MockJiraClient:
         self._save()
         return key
 
+    def add_external(self, summary: str, description: str = "") -> str:
+        """A ticket somebody else created in Jira, for tests and the mock demo."""
+        key = f"MOCK-{uuid.uuid4().hex[:6].upper()}"
+        self.issues[key] = {"summary": summary, "description": description, "severity": "",
+                            "comments": [], "external": True}
+        self._save()
+        return key
+
+    def new_issues(self, days: int = 2) -> list[dict]:
+        return [{"key": k, "summary": v["summary"], "description": v["description"],
+                 "reporter": "Mock user", "created": "", "status": "To Do", "priority": None,
+                 "url": ""} for k, v in self.issues.items() if v.get("external")]
+
+    def status(self, keys: list[str]) -> dict[str, dict]:
+        """Mock tickets never change in Jira, so they stay 'To Do' and unassigned."""
+        return {k: {"status": self.issues[k].get("status", "To Do"), "assignee": None,
+                    "reporter": None, "priority": None, "resolution": None, "created": "",
+                    "updated": "", "due": None, "url": ""}
+                for k in keys if k in self.issues}
+
     def comment(self, key: str, body: str) -> str:
         if key not in self.issues:
             raise ValueError(f"Unknown issue {key}")
         self.issues[key]["comments"].append(body)
         self._save()
         return key
+
+    def closing_options(self, key: str) -> list[dict]:
+        """Statuses this ticket can be moved to that count as finished."""
+        if key not in self.issues:
+            raise ValueError(f"Unknown issue {key}")
+        return [{"id": "11", "status": "Won't Do"}, {"id": "12", "status": "Done"}]
+
+    def move(self, key: str, transition_id: str) -> str:
+        names = {o["id"]: o["status"] for o in self.closing_options(key)}
+        self.issues[key]["status"] = names[transition_id]
+        self._save()
+        return names[transition_id]
 
 
 def _adf(text: str) -> dict:
@@ -102,6 +152,7 @@ def _adf(text: str) -> dict:
 class JiraClient:
     def __init__(self, s: Settings, transport: httpx.BaseTransport | None = None):
         self.project = s.jira_project
+        self.base = s.jira_url.rstrip("/")
         self.http = httpx.Client(base_url=s.jira_url, timeout=20, transport=transport,
                                  auth=(s.jira_email, s.jira_token))
 
@@ -118,6 +169,49 @@ class JiraClient:
         return [{"key": i["key"], "summary": mask(i["fields"]["summary"])}
                 for i in data.get("issues", [])]
 
+    def status(self, keys: list[str]) -> dict[str, dict]:
+        """Current status, assignee and priority of tickets, read straight from Jira."""
+        keys = [k for k in keys if ISSUE_KEY.fullmatch(k)][:100]
+        if not keys:
+            return {}
+        data = self._send("GET", "/rest/api/3/search/jql", params={
+            "jql": f"key in ({','.join(keys)})", "maxResults": len(keys),
+            "fields": "status,assignee,reporter,priority,resolution,created,updated,duedate"})
+        out = {}
+        for issue in data.get("issues", []):
+            f = issue["fields"]
+            out[issue["key"]] = {
+                "status": (f.get("status") or {}).get("name", ""),
+                "assignee": (f.get("assignee") or {}).get("displayName"),
+                "reporter": (f.get("reporter") or {}).get("displayName"),
+                "priority": (f.get("priority") or {}).get("name"),
+                "resolution": (f.get("resolution") or {}).get("name"),
+                "created": f.get("created", ""),
+                "updated": f.get("updated", ""),
+                "due": f.get("duedate"),
+                "url": f"{self.base}/browse/{issue['key']}"}
+        return out
+
+    def new_issues(self, days: int = 2) -> list[dict]:
+        """Recent tickets that people created in Jira, not the ones this app created."""
+        jql = (f'project = "{self.project}" AND created >= -{int(days)}d '
+               f'AND (labels is EMPTY OR labels != "bankopsai") ORDER BY created ASC')
+        data = self._send("GET", "/rest/api/3/search/jql", params={
+            "jql": jql, "maxResults": 50,
+            "fields": "summary,description,reporter,created,status,priority"})
+        out = []
+        for issue in data.get("issues", []):
+            f = issue["fields"]
+            out.append({
+                "key": issue["key"], "summary": f.get("summary") or "",
+                "description": _adf_text(f.get("description")).strip(),
+                "reporter": (f.get("reporter") or {}).get("displayName"),
+                "created": f.get("created", ""),
+                "status": (f.get("status") or {}).get("name", ""),
+                "priority": (f.get("priority") or {}).get("name"),
+                "url": f"{self.base}/browse/{issue['key']}"})
+        return out
+
     def create(self, summary: str, description: str, severity: str) -> str:
         fields = {
             "project": {"key": self.project},
@@ -131,6 +225,36 @@ class JiraClient:
     def comment(self, key: str, body: str) -> str:
         self._send("POST", f"/rest/api/3/issue/{key}/comment", json={"body": _adf(body)})
         return key
+
+    def closing_options(self, key: str) -> list[dict]:
+        """Statuses this ticket can be moved to that Jira counts as finished (category Done).
+        Read from the ticket's own workflow, so no transition ids are hard-coded."""
+        data = self._send("GET", f"/rest/api/3/issue/{key}/transitions")
+        return [{"id": t["id"], "status": t["to"]["name"]}
+                for t in data.get("transitions", [])
+                if t.get("to", {}).get("statusCategory", {}).get("key") == "done"]
+
+    def move(self, key: str, transition_id: str) -> str:
+        options = {o["id"]: o["status"] for o in self.closing_options(key)}
+        if transition_id not in options:
+            raise ValueError("That status is not available for this ticket")
+        self.http.post(f"/rest/api/3/issue/{key}/transitions",
+                       json={"transition": {"id": transition_id}}).raise_for_status()
+        return options[transition_id]
+
+
+# Best "not an incident" outcome first; plain Done only as a last resort.
+CLOSING_PREFERENCE = ["won't do", "wont do", "declined", "cancelled", "canceled", "rejected",
+                      "not a bug", "invalid", "closed", "done"]
+
+
+def default_closing(options: list[dict]) -> dict | None:
+    """The option that best says 'this was not an incident'."""
+    for wanted in CLOSING_PREFERENCE:
+        for o in options:
+            if o["status"].lower() == wanted:
+                return o
+    return options[0] if options else None
 
 
 def make_sentry(s: Settings, events: list[dict] | None = None):

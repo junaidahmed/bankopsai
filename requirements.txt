@@ -10,3 +10,4 @@ sentry-sdk>=2,<3
 httpx
 python-dotenv
 langsmith
+fpdf2>=2.8,<3

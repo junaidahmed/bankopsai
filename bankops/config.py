@@ -11,6 +11,10 @@ def _env(name: str, default: str = ""):
     return field(default_factory=lambda: os.getenv(name, default).strip())
 
 
+def _int_env(name: str, default: int):
+    return field(default_factory=lambda: int(os.getenv(name) or default))
+
+
 @dataclass
 class Settings:
     api_key: str = _env("BANKOPS_API_KEY")
@@ -27,6 +31,8 @@ class Settings:
     jira_email: str = _env("JIRA_EMAIL")
     jira_token: str = _env("JIRA_API_TOKEN")
     jira_project: str = _env("JIRA_PROJECT_KEY", "OPS")
+    jira_sync_seconds: int = _int_env("JIRA_SYNC_SECONDS", 60)  # 0 turns the check off
+    jira_import_days: int = _int_env("JIRA_IMPORT_DAYS", 2)
     db_path: str = _env("BANKOPS_DB", "db/bankops.db")
     data_dir: str = _env("BANKOPS_DATA_DIR", "data")
     max_upload_bytes: int = 10 * 1024 * 1024

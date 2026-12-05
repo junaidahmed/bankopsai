@@ -143,7 +143,12 @@ investigation; secrets only in `.env`. Set `UI_PASSWORD` on any public deploymen
   `SENTRY_DSN=... python -m scripts.seed_sentry`. Seeded events carry the send time, not the log
   time, so they correlate by service and message rather than timestamp or transaction time.
 - **Jira:** set `JIRA_MODE=real`, base URL, email, API token, project key. Tickets use issue type
-  `Task`.
+  `Task`. The app reads the live status, assignee and priority of its tickets, so changes made in
+  Jira show up in the Inquiry page and the PDF report.
+- **Jira inbox:** tickets that people create in the project are imported every minute and appear
+  on the Investigate page. A person starts an investigation or dismisses them; approving adds the
+  report to the same ticket as a comment. The import reads only the title and description.
+  `JIRA_SYNC_SECONDS` sets the interval (0 turns it off) and `JIRA_IMPORT_DAYS` how far back to look.
 - **LangSmith:** set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY`.
 
 ## Evaluation

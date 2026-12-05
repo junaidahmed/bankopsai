@@ -1,0 +1,20 @@
+2026-12-05 08:55:02 INFO [AccountService] Health check passed
+2026-12-05 08:58:10 INFO [AccountService] Balance enquiry served for TXN-B50001 in 120 ms
+2026-12-05 09:00:14 INFO [AccountService] Balance enquiry served for TXN-B50002 in 135 ms
+2026-12-05 09:03:41 WARN [AccountService] Connection pool usage at 82 of 100
+2026-12-05 09:05:07 INFO [MobileGateway] Request rate 1450 per minute
+2026-12-05 09:06:22 WARN [AccountService] Connection pool usage at 96 of 100
+2026-12-05 09:07:15 WARN [AccountService] Slow query: SELECT balance FROM Accounts took 4800 ms
+2026-12-05 09:08:02 ERROR [AccountService] InvalidOperationException: Timeout expired. The timeout period elapsed prior to obtaining a connection from the pool. This may have occurred because all pooled connections were in use and max pool size was reached
+2026-12-05 09:08:03 ERROR [AccountService] Balance enquiry TXN-B50003 failed: connection pool exhausted
+2026-12-05 09:08:09 ERROR [MobileGateway] Upstream AccountService returned 500 for TXN-B50003
+2026-12-05 09:08:31 ERROR [AccountService] InvalidOperationException: Timeout expired. The timeout period elapsed prior to obtaining a connection from the pool
+2026-12-05 09:08:32 ERROR [AccountService] Balance enquiry TXN-B50004 failed: max pool size was reached
+2026-12-05 09:09:12 WARN [AccountService] Connection pool usage at 100 of 100
+2026-12-05 09:09:44 ERROR [AccountService] Timeout obtaining a connection from the pool for TXN-B50005
+2026-12-05 09:10:03 ERROR [MobileGateway] Upstream AccountService returned 500 for TXN-B50005
+2026-12-05 09:10:20 ERROR [AccountService] Balance enquiry TXN-B50006 failed: connection pool exhausted
+2026-12-05 09:11:05 WARN [AccountService] 37 requests waiting for a database connection
+2026-12-05 09:11:48 ERROR [AccountService] InvalidOperationException: Timeout expired. The timeout period elapsed prior to obtaining a connection from the pool
+2026-12-05 09:12:30 INFO [MobileGateway] Customer-facing timeout rate 31 percent
+2026-12-05 09:13:00 INFO [AccountService] Scheduled heartbeat
