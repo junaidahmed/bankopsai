@@ -5,7 +5,16 @@ import re
 import time
 
 import streamlit as st
-from shared import SCENARIOS, STATUS_NAMES, call, pick_row, progress_lines, try_call, wait_html
+from shared import (
+    SCENARIOS,
+    STATUS_NAMES,
+    call,
+    column_labels,
+    pick_row,
+    progress_lines,
+    try_call,
+    wait_html,
+)
 
 LOG_TYPES = ["log", "txt", "json", "csv"]
 WATCH_SECONDS = 30
@@ -211,7 +220,7 @@ def upload_tab(busy):
                        + (f" Showing the first {MAX_RECORDS}." if len(records) > MAX_RECORDS
                           else ""))
             table = st.dataframe(shown, hide_index=True, use_container_width=True,
-                                 column_order=columns,
+                                 column_order=columns, column_config=column_labels(columns),
                                  on_select="rerun", selection_mode="multi-row",
                                  key=f"records_{upload.file_id}_{len(shown)}")
             picked_rows = [shown[i] for i in table.selection.rows if i < len(shown)]

@@ -3,7 +3,7 @@
 import altair as alt
 import pandas as pd
 import streamlit as st
-from shared import STATUS_NAMES, call, jira_map
+from shared import STATUS_NAMES, call, column_labels, jira_map
 
 SEV_ORDER = ["Critical", "High", "Medium", "Low", "Pending"]
 SEV_COLOURS = ["#C0392B", "#E67E22", "#D6A400", "#27965A", "#9AA3B2"]
@@ -165,8 +165,9 @@ def show_dashboard(rows: list[dict]):
     latest = df.sort_values("when", ascending=False).head(8)
     latest = latest.assign(created=latest["when"].dt.strftime("%Y-%m-%d %H:%M"),
                            jira=latest["jira_key"].fillna(""))
-    st.dataframe(latest[["id", "created", "description", "severity", "state", "jira"]],
-                 use_container_width=True, hide_index=True)
+    shown = ["id", "created", "description", "severity", "state", "jira"]
+    st.dataframe(latest[shown], use_container_width=True, hide_index=True,
+                 column_config=column_labels(shown))
 
 
 def _colour_by_severity(mix: pd.DataFrame, scale: alt.Scale):

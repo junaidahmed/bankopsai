@@ -270,6 +270,12 @@ def finish_decision(message: str):
     st.rerun()
 
 
+def column_labels(columns: list[str]) -> dict:
+    """Table headers with a capital first letter: created -> Created, jira_status -> Jira status."""
+    return {c: st.column_config.Column("ID" if c == "id" else c.replace("_", " ").capitalize())
+            for c in columns}
+
+
 def pick_row(rows: list[dict], key: str, columns: list[str]) -> dict | None:
     """Show rows in a table and return the selected one."""
     display = [{**r, "created": r["created"].replace("T", " ")[:16],
@@ -278,7 +284,8 @@ def pick_row(rows: list[dict], key: str, columns: list[str]) -> dict | None:
                for r in rows]
     table = st.dataframe(
         display, use_container_width=True, hide_index=True, column_order=columns,
-        on_select="rerun", selection_mode="single-row", key=key)
+        column_config=column_labels(columns), on_select="rerun", selection_mode="single-row",
+        key=key)
     picked = [i for i in table.selection.rows if i < len(rows)]
     return rows[picked[0]] if picked else None
 
