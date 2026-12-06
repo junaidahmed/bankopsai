@@ -1,13 +1,13 @@
 crewai[litellm,google-genai]==1.15.45
 fastapi==0.165.0
 uvicorn==0.54.0
-python-multipart
+python-multipart==0.0.34
 streamlit==1.67.0
 faiss-cpu==1.16.0
 langchain-community==0.4.2
 langchain-text-splitters==1.2.0
 sentry-sdk>=2,<3
-httpx
-python-dotenv
-langsmith
+httpx==0.28.1
+python-dotenv==1.2.4
+langsmith==0.16.8
 fpdf2>=2.8,<3

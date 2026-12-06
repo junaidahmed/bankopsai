@@ -116,7 +116,7 @@ bankops/      agents, orchestrator, API, parser, RAG, integrations, storage
 ui/           Streamlit app
 data/         12 synthetic scenarios and their runbooks
 scripts/      evaluation, scenario generation, Sentry seeding
-tests/        40 offline tests
+tests/        62 offline tests
 docs/         evaluation results and screenshots
 docker/       Dockerfile, docker-compose.yml (build) and docker-compose.hub.yml (published image)
 db/           SQLite database (created at run time, not committed)

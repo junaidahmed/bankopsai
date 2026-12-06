@@ -78,7 +78,7 @@ class Investigation:
                 busy = any(c in str(exc) for c in ("503", "429", "UNAVAILABLE"))
                 if wait is None or not busy:
                     raise
-                print(f"Model busy, retrying in {wait}s ...", flush=True)
+                log.warning("Model busy, retrying in %ss ...", wait)
                 time.sleep(wait)
 
     def evidence_guardrail(self, output):
