@@ -1,5 +1,8 @@
+name: bankopsai
+
 services:
   api:
+    container_name: bankopsai-api
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -10,6 +13,7 @@ services:
     volumes: ["state:/state"]
     ports: ["8000:8000"]
   ui:
+    container_name: bankopsai-ui
     image: ${DOCKERHUB_USER:-local}/bankopsai:latest
     command: streamlit run ui/app.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true
     env_file: ../.env
