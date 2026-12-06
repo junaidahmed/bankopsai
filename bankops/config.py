@@ -7,12 +7,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _clean(value: str) -> str:
+    """Drop a trailing '# comment'. `docker run --env-file` keeps it as part of the value."""
+    return value.split(" #")[0].split("\t#")[0].strip()
+
+
 def _env(name: str, default: str = ""):
-    return field(default_factory=lambda: os.getenv(name, default).strip())
+    return field(default_factory=lambda: _clean(os.getenv(name, default)))
 
 
 def _int_env(name: str, default: int):
-    return field(default_factory=lambda: int(os.getenv(name) or default))
+    return field(default_factory=lambda: int(_clean(os.getenv(name, "")) or default))
 
 
 @dataclass

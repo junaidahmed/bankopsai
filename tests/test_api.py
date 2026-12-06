@@ -458,3 +458,12 @@ def test_lines_that_were_investigated_before_are_reported_for_that_file_only(cli
     assert client.get("/uploads/seen", headers=KEY, params={"file": "new.log"}).json() == {
         "lines": []}
     assert client.get("/uploads/seen", params={"file": "a.log"}).status_code == 401
+
+
+def test_env_values_ignore_inline_comments(monkeypatch):
+    from bankops.config import Settings
+    monkeypatch.setenv("JIRA_SYNC_SECONDS", "60   # how often to check Jira, 0 turns it off")
+    monkeypatch.setenv("JIRA_MODE", "real # or mock")
+    s = Settings()
+    assert s.jira_sync_seconds == 60
+    assert s.jira_mode == "real"

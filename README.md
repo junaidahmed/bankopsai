@@ -30,21 +30,81 @@ make api                 # terminal 1
 make ui                  # terminal 2, http://localhost:8501
 ```
 
-**Docker:** `cp .env.example .env`, add your Gemini key, then
+### Run with Docker
+
+The image has no keys inside it. You give them in a `.env` file. `BANKOPS_API_KEY` (any long
+random text) and `GEMINI_API_KEY` are required; without a Gemini key set `LLM_PROVIDER=stub` for an
+offline run. Sentry and Jira run in `mock` mode by default, so no accounts are needed. Put comments
+on their own line in `.env`, not after a value.
+
+**With the code** (clone the repo):
 
 ```bash
+git clone https://github.com/junaidahmed/bankopsai.git && cd bankopsai
+cp .env.example .env     # set BANKOPS_API_KEY and GEMINI_API_KEY
+docker compose -f docker/docker-compose.hub.yml up            # published image, no build
+# or build it yourself:
 docker compose -f docker/docker-compose.yml up --build
 ```
 
-The UI is at http://localhost:8501 and the API at http://localhost:8000. Without a Gemini key, set
-`LLM_PROVIDER=stub` for an offline run.
+**Without the code** (the published image
+[jasiddiqui/bankopsai](https://hub.docker.com/r/jasiddiqui/bankopsai) only, Windows PowerShell):
 
-**Prebuilt image:** the image is also published on Docker Hub
-(https://hub.docker.com/r/jasiddiqui/bankopsai):
+1. Install and start Docker Desktop.
+2. Make a folder and open PowerShell in it:
 
-```bash
-docker pull jasiddiqui/bankopsai:latest
+   ```powershell
+   mkdir bankopsai-demo
+   cd bankopsai-demo
+   ```
+
+3. Create a file called `.env` in that folder (Notepad is fine) with the text below and fill in the
+   values. Do not put quotes around the values, and make sure Notepad saves it as `.env`, not
+   `.env.txt`.
+
+   ```
+   BANKOPS_API_KEY=any-long-random-text-you-choose
+   GEMINI_API_KEY=your-gemini-key
+   LLM_PROVIDER=gemini
+   LLM_MODEL=gemini/gemini-3.5-flash-lite
+   SENTRY_MODE=mock
+   JIRA_MODE=mock
+   ```
+
+4. Download the image and create a network:
+
+   ```powershell
+   docker pull jasiddiqui/bankopsai:latest
+   docker network create bankops
+   ```
+
+5. Start the API:
+
+   ```powershell
+   docker run -d --name bankopsai-api --network bankops --env-file .env `
+     -e BANKOPS_DB=/state/bankops.db -v bankops-state:/state `
+     -p 8000:8000 jasiddiqui/bankopsai:latest
+   ```
+
+6. Start the UI:
+
+   ```powershell
+   docker run -d --name bankopsai-ui --network bankops --env-file .env `
+     -e API_URL=http://bankopsai-api:8000 -p 8501:8501 `
+     jasiddiqui/bankopsai:latest `
+     streamlit run ui/app.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true
+   ```
+
+7. Open http://localhost:8501 and use the **Sample Data** tab. The API is at http://localhost:8000.
+
+To stop and clean up:
+
+```powershell
+docker rm -f bankopsai-ui bankopsai-api
 ```
+
+The backtick at the end of a line continues the command on the next line in PowerShell. In Command
+Prompt use `^`, on Mac or Linux use `\`. If something fails, `docker logs bankopsai-api` shows why.
 
 Command line: `python -m bankops.cli data/scenarios/sql_deadlock`.
 Tests: `make test`. Metrics: `make eval`.
@@ -58,7 +118,7 @@ data/         12 synthetic scenarios and their runbooks
 scripts/      evaluation, scenario generation, Sentry seeding
 tests/        40 offline tests
 docs/         evaluation results and screenshots
-docker/       Dockerfile and docker-compose.yml
+docker/       Dockerfile, docker-compose.yml (build) and docker-compose.hub.yml (published image)
 db/           SQLite database (created at run time, not committed)
 run_steps.ipynb   run everything step by step
 ```
@@ -223,7 +283,7 @@ human-labelled severity, and per-user identities in the audit trail.
 - **CI:** lint, tests with coverage, image build; push to Docker Hub from `master` when
   `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` secrets exist.
 - **Hosting:** `render.yaml` runs UI and private API in one container.
-- **Run locally:** Docker compose steps are in Quick start above.
+- **Run locally:** Docker steps are in Quick start above (with or without the code).
 
 ## Links
 
