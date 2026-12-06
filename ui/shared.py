@@ -1,4 +1,5 @@
 """Shared pieces of the UI: API access, Jira status, PDF export, tables and the report view."""
+import base64
 import os
 from contextlib import contextmanager
 from datetime import UTC, date, datetime
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import httpx
 import streamlit as st
+import streamlit.components.v1 as components
 from dotenv import load_dotenv
 from fpdf import FPDF
 
@@ -347,15 +349,26 @@ def show_details(item: dict) -> dict | None:
     return {**info, "key": key} if info else None
 
 
+@st.dialog("Report PDF", width="large")
+def show_pdf(pdf: bytes) -> None:
+    """Show the PDF in a pop-up instead of leaving the app."""
+    b64 = base64.b64encode(pdf).decode()
+    components.html(f'<iframe src="data:application/pdf;base64,{b64}" width="100%" '
+                    f'height="650" style="border:0"></iframe>', height=660)
+
+
 def show_report(item: dict, can_decide: bool = False, details: bool = False):
     jira_info = show_details(item) if details else None
     result = item["result"]
     report, draft = result["report"], result["jira"]
     if result["mode"]["llm"] == "stub":
         st.warning("Offline stub mode: results come from rules and runbook matching, not an LLM.")
-    st.download_button("Download PDF", build_pdf(item, jira_info),
-                       file_name=f"report_{item['id']}.pdf", mime="application/pdf",
-                       key=f"pdf_{item['id']}")
+    pdf = build_pdf(item, jira_info)
+    left, right, _ = st.columns([1, 1, 4])
+    if left.button("View PDF", key=f"view_{item['id']}"):
+        show_pdf(pdf)
+    right.download_button("Download PDF", pdf, file_name=f"report_{item['id']}.pdf",
+                          mime="application/pdf", key=f"pdf_{item['id']}")
     st.subheader(report["title"])
     st.write(report["summary"])
     st.markdown("#### Root-cause hypotheses")
