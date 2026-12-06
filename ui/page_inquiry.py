@@ -1,6 +1,7 @@
 """Inquiry page: every investigation, with its report and live Jira status."""
 import streamlit as st
-from shared import call, filter_rows, jira_map, pick_row, progress_lines, show_report
+from page_report import show_report
+from shared import call, filter_rows, jira_map, pick_row, progress_lines
 
 
 def render():

@@ -1,6 +1,7 @@
 """Approvals page: reports waiting for a human decision."""
 import streamlit as st
-from shared import call, filter_rows, pick_row, show_report
+from page_report import show_report
+from shared import call, filter_rows, pick_row
 
 
 def render():
