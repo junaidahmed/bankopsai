@@ -1,0 +1,40 @@
+/* BankOpsAI look: navy and teal, rounded cards, a clear menu. Loaded by app.py. */
+.block-container { padding-top: 4.6rem; max-width: 1400px; }
+h2, h3 { letter-spacing: -0.01em; }
+
+/* header banner */
+.bo-hero { background: linear-gradient(120deg, #0F1B2D 0%, #1A3A5C 55%, #1B8F7A 130%);
+  color: #F6F4EE; border-radius: 16px; padding: 22px 28px; margin-bottom: 1.4rem; }
+.bo-hero .bo-name { font-size: 2rem; font-weight: 700; line-height: 1.15; }
+.bo-hero .bo-name span { color: #5FD0BA; }
+.bo-hero .bo-tag { margin-top: 4px; font-size: .95rem; color: #B9C6D8; }
+
+/* sidebar menu */
+[data-testid="stSidebar"][data-collapsed="false"] { width: 200px !important; min-width: 200px !important; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap: 4px; }
+[data-testid="stSidebar"] [role="radiogroup"] label { padding: 9px 12px; border-radius: 10px;
+  width: 100%; cursor: pointer; transition: background .15s; }
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background: rgba(128,128,128,.15); }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+  background: rgba(27,143,122,.18); font-weight: 600; }
+[data-testid="stSidebar"] [role="radiogroup"] label > div > div:first-child { display: none; }
+
+/* KPI cards */
+[data-testid="stMetric"] { background: rgba(128,128,128,.09); border: 1px solid rgba(128,128,128,.22);
+  border-left: 4px solid #1B8F7A; border-radius: 12px; padding: 14px 18px; }
+[data-testid="stMetricLabel"] { opacity: .8; }
+
+/* tables, tabs, alerts, expanders */
+[data-testid="stDataFrame"] { border: 1px solid rgba(128,128,128,.25); border-radius: 12px; overflow: hidden; }
+[data-baseweb="tab-list"] { gap: 6px; }
+[data-baseweb="tab"] { border-radius: 8px 8px 0 0; padding: 8px 16px; }
+[data-testid="stAlert"] { border-radius: 12px; }
+[data-testid="stExpander"] { border-radius: 12px; }
+.stButton > button, .stDownloadButton > button { border-radius: 10px; font-weight: 600; }
+hr { margin: 1.4rem 0; }
+
+/* the assistant button floats at the bottom left */
+.st-key-bo_assist { position: fixed; left: 24px; bottom: 24px; z-index: 1000001; width: auto !important; }
+.st-key-bo_assist button { background: #1B8F7A; color: #fff; border: none; border-radius: 999px;
+  padding: 10px 20px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.st-key-bo_assist button:hover { background: #17786a; color: #fff; }

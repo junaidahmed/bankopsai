@@ -92,3 +92,11 @@ def make_llm(s: Settings, ctx):
     if s.llm_provider == "ollama":        
         extra = {"reasoning_effort": "none", "context_window_size": 8192, "max_tokens": 2000}
     return LLM(model=s.llm_model or DEFAULTS[s.llm_provider], temperature=0.1, **extra)
+
+def make_chat_llm(s: Settings):
+    """A plain chat model for the help assistant. None means use the offline rules."""
+    if s.llm_provider == "stub":
+        return None
+    if s.llm_provider not in DEFAULTS:
+        raise ValueError(f"Unknown LLM_PROVIDER '{s.llm_provider}'")
+    return LLM(model=s.llm_model or DEFAULTS[s.llm_provider], temperature=0.2, max_tokens=1500)

@@ -6,9 +6,11 @@ import secrets
 import threading
 import time
 
+from typing import Literal
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
+from .assistant import reply as assistant_reply
 from .config import Settings
 from .integrations import default_closing, make_jira, make_sentry
 from .masking import mask, mask_obj
@@ -28,6 +30,16 @@ class Dismissal(BaseModel):
 class Decision(BaseModel):
     approve: bool
     existing_issue_key: str | None = None
+
+
+class Turn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=2000)
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=2, max_length=500)
+    history: list[Turn] = Field(default_factory=list, max_length=8)
 
 
 def create_app(settings: Settings | None = None, *, background: bool = True) -> FastAPI:
@@ -354,5 +366,16 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
         result["jira_key"] = key
         store.finish(iid, "ticketed", result)
         return {"status": "ticketed", "jira_key": key}
+
+    @app.post("/assistant")
+    def assistant(body: Question):
+        """Help chatbot. Read-only: it can explain the app and look at the history."""
+        try:
+            answer = assistant_reply(body.question, [x.model_dump() for x in body.history],
+                                     store.history(), s)
+        except Exception as exc:
+            logging.getLogger("bankops").warning("Assistant failed: %s", mask(str(exc)))
+            raise HTTPException(502, explain_failure(exc)[1]) from exc
+        return {"answer": answer}
 
     return app

@@ -5,6 +5,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY bankops bankops
 COPY ui ui
+COPY .streamlit .streamlit
 COPY data data
 COPY start_hosted.sh .
 RUN mkdir /state && chown 10001 /state
