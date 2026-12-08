@@ -288,7 +288,6 @@ human-labelled severity, and per-user identities in the audit trail.
 ## Links
 
 - Repository: https://github.com/junaidahmed/bankopsai
-- Demo video: _add link_
 - Docker Hub image: https://hub.docker.com/r/jasiddiqui/bankopsai
 
 ## Note on AI assistance
